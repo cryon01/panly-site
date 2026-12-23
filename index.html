@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panly</title>
+<meta name="description" content="Panly: inventario dei cosmetici e Project Pan, solo sul tuo dispositivo / cosmetics inventory and Project Pan, only on your device">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<style>
+:root {
+  --bg: #F7F3EC; --surface: #FFFFFF; --text: #34332F; --muted: #5F5B54;
+  --accent: #8A5A52; --line: #D8CFC4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1F1E1B; --surface: #2A2925; --text: #ECE6DD; --muted: #B9B1A6;
+    --accent: #E3B5AB; --line: #4A4640;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem; line-height: 1.6;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 1.25rem; }
+.brand { margin: 0.5rem 0 1rem; font-weight: 600; font-size: 2rem; color: var(--accent); }
+article { background: var(--surface); border-radius: 1rem; padding: 1.25rem; margin-bottom: 1.25rem; }
+h2 { font-size: 1.15rem; margin: 0 0 0.5rem; color: var(--accent); }
+p { margin: 0 0 0.75rem; overflow-wrap: anywhere; }
+a.button {
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--accent); text-decoration: none;
+}
+a.button:hover, a.button:focus-visible { background: var(--bg); }
+@media (min-width: 40rem) { article { padding: 2rem 2.25rem; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="brand">Panly</h1>
+<article lang="it">
+<h2>Inventario dei cosmetici e Project Pan</h2>
+<p>Panly è un'app per tenere l'inventario dei tuoi cosmetici e seguire i progetti Project Pan: registri un utilizzo con un tocco e vedi come procedono i prodotti che vuoi finire.</p>
+<p>Funziona solo sul tuo dispositivo, senza account e senza connessione a Internet.</p>
+<p><a class="button" href="privacy/#it" hreflang="it">Informativa sulla privacy</a></p>
+</article>
+<article lang="en">
+<h2>Cosmetics inventory and Project Pan</h2>
+<p>Panly is an app to keep an inventory of your cosmetics and follow Project Pan projects: you log a use with one tap and see how the products you want to finish are doing.</p>
+<p>It works only on your device, with no account and no Internet connection.</p>
+<p><a class="button" href="privacy/#en" hreflang="en">Privacy policy</a></p>
+</article>
+</main>
+</body>
+</html>

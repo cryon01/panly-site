@@ -1,0 +1,41 @@
+# Pubblica il sito statico di Panly su GitHub Pages a ogni push su main.
+# Le pagine si generano nel repository dell'app (cartella public/): qui
+# arrivano già pronte, senza passi di build.
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permessi minimi: lettura del codice, scrittura su Pages e token OIDC
+# richiesto da deploy-pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un solo deploy alla volta; quello in corso viene completato.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          # La radice del repository; i file nascosti (.github) sono esclusi.
+          path: .
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
